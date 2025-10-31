@@ -1,5 +1,5 @@
 {
-  "name": "pr-insight",
+  "name": "pr-security-bot",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "test": "jest",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "generate-data": "node scripts/generate-mock-data.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
