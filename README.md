@@ -13,15 +13,15 @@ Open http://localhost:3000 in browser.
 
 npm run generate-data
 
-## Technical Decisions
+## Decisions
 
 ### Tech Stack
-- Next.js - Server-side rendering
-- Faker.js - Generates realistic mock data for development and testing
+- Next.js 
+- Faker.js
 - Material-UI - Consistent design system
-- Recharts - Library for data visualization
-- Tailwind CSS - CSS framework
-- TypeScript - Type safety for code quality
+- Recharts - Data visualization
+- Tailwind CSS
+- TypeScript 
 
 ### Architecture
 - Component-based design - Each feature is a separate component for maintainability
@@ -37,6 +37,26 @@ npm run generate-data
 - Visual hierarchy - Risk data uses bright colors, other data uses muted tones
 - Trend charts - Help users quickly understand patterns in the data
 
+## Trade-offs
+1. Limited edge case handling due to time constraints
+2. Material-UI reduces design flexibility but speeds development
+3. Custom hooks instead of Redux/Context for simpler code
+4. No pagination or lazy loading since mock data is small, so does the loading skeletons
+5. Recharts may not scale for large datasets
+6. Simplified risk/trends APIs, but real implementation might combine with repo data
+
+
+## Next Steps
+1. Optimize for mobile devices
+2. write unit and integration tests
+3. Improve error handling and loading states
+4. Add pagination for large datasets
+5. Lazy loading
+6. Loading skeletons
+7. Enhance accessibility features (maybe)
+
+
+
 ## Project Structure
 
 ```
@@ -51,3 +71,6 @@ npm run generate-data
 ├── scripts/        # Mock data generation
 └── constants         # Constant values
 ```
+
+
+
