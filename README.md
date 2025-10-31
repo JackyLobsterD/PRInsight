@@ -2,16 +2,19 @@
 
 
 ## Getting Started
-
+```
 npm i
 npm run generate-data
 npm run dev
+```
 
 Open http://localhost:3000 in browser.
 
 ## Generating Mock Data
 
+```
 npm run generate-data
+```
 
 ## Decisions
 
