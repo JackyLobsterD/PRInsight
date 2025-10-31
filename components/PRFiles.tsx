@@ -14,7 +14,7 @@ export default function PRFiles({prNumber}: Props) {
   useEffect(() => {
     if (!prNumber) return
 
-    fetch(`/api/pr-files?prNumber=${prNumber}`)
+    fetch(`/api/repos/owner/repo/pulls/${prNumber}/files`)
       .then(res => res.json())
       .then(setFiles)
   }, [prNumber])

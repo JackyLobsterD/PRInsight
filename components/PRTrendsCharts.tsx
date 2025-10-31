@@ -14,7 +14,7 @@ export default function PRTrendsCharts({repoName}: Props) {
 
   useEffect(() => {
     if (!repoName) return
-    fetch(`/api/pr-trends?repo=${repoName}`)
+    fetch(`/api/pr-trends`)
       .then(res => res.json())
       .then(setTrendsData)
   }, [repoName])

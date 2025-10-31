@@ -28,7 +28,7 @@ export function useRepoData() {
     }
 
     try {
-      const res = await fetch(`/api/repo-detail?repo=${repoName}`)
+      const res = await fetch(`/api/repos/owner/${repoName}`)
       const data = await res.json()
       setRepoInfo(data)
     } catch (error) {
@@ -39,7 +39,7 @@ export function useRepoData() {
   const fetchRepoPRInfo = async (repoName: string) => {
     if (!repoName) return
     try {
-      const res = await fetch('/api/pull-requests')
+      const res = await fetch('/api/repos/owner/repo/pulls')
       const data = await res.json()
       setRepoPRInfo(data)
     } catch (error) {
@@ -50,7 +50,7 @@ export function useRepoData() {
   const fetchPRComments = async (repoName: string, prNumber: number) => {
     setSelectedPRNumber(prNumber)
     try {
-      const res = await fetch('/api/pr-comments')
+      const res = await fetch(`/api/repos/owner/repo/issues/${prNumber}/comments`)
       const data = await res.json()
       setPrComments(data)
     } catch (error) {
