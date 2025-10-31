@@ -1,9 +1,16 @@
 import {faker} from '@faker-js/faker'
+import fs from 'fs'
 
-faker.seed(456)
-
-// Generate consistent repo data
-let repoCache = null
+function loadData() {
+  try {
+    if (fs.existsSync('scripts/data.json')) {
+      return JSON.parse(fs.readFileSync('scripts/data.json', 'utf8'))
+    }
+  } catch (e) {
+    console.log('No existing data, generate new data')
+  }
+  return null
+}
 
 const makeRepo = () => {
   return {
@@ -54,59 +61,65 @@ const makeTrend = () => ({
 
 // make repo list
 function generateRepos() {
-  if (!repoCache) {
-    faker.seed(789)
-    repoCache = [...Array(5)].map(makeRepo)
-  }
-  return repoCache
+  const data = loadData()
+  return data?.repos || []
 }
 
 //make pr list
 function generatePRs() {
-  return [...Array(5)].map(makePR)
+  const data = loadData()
+  return data?.prs || []
 }
 
 //make comment list
 function generateComments() {
-  return [...Array(3)].map(makeComment)
+  const data = loadData()
+  return data?.comments || []
 }
 
 //make pr file change list
 function generateFiles() {
-  return [...Array(3)].map(makeFile)
+  const data = loadData()
+  return data?.files || []
 }
 
 //make trend data
 function generateTrends() {
-  return {
-    trends: [...Array(10)].map(makeTrend)
-  }
+  const data = loadData()
+  return data?.trends || { trends: [] }
 }
 // use for repo risk
 function generateRiskScore(fixedScore = null) {
-  const makeRiskDetail = () => {
-    return {
-      message: faker.lorem.sentence()
-    }
-  }
-
   return {
     risk_score: fixedScore || faker.number.int({min: 20, max: 95}),
-    details: [...Array(3)].map(makeRiskDetail),
+    details: [...Array(3)].map(() => ({ message: faker.lorem.sentence() })),
     recommendations: [...Array(2)].map(() => faker.lorem.sentence())
   }
 }
 
 //make repo detail data
 function generateRepoDetail() {
-  const name = faker.lorem.word()
-  return {
-    name: name,
-    description: faker.lorem.sentence(),
-    language: faker.lorem.word(),
-    created_at: faker.date.past().toISOString(),
-    updated_at: faker.date.past().toISOString()
+  const data = loadData()
+  return data?.repoDetail || {}
+}
+
+
+function generateData() {
+  faker.seed(Date.now())
+  const data = {
+    repos: [...Array(5)].map(makeRepo),
+    prs: [...Array(5)].map(makePR),
+    comments: [...Array(3)].map(makeComment),
+    files: [...Array(3)].map(makeFile),
+    trends: { trends: [...Array(10)].map(makeTrend) },
+    repoDetail: makeRepo()
   }
+  fs.writeFileSync('scripts/data.json', JSON.stringify(data, null, 2))
+}
+
+if (process.argv[1].includes('generate-mock-data.mjs')) {
+  generateData()
+  console.log('New sample data generated')
 }
 
 export {
